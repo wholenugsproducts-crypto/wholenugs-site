@@ -15,15 +15,14 @@ dlg.onclick=e=>{if(e.target===dlg && !dlg.matches(':hover'))dlg.close()}
 let catalog=[],strains=[]
 const type=i=>catalog[i].kind
 function detail(i){
- const n=strains[i]
- openBox(n,'<div class="tag">'+type(i).toUpperCase()+' · PREMIUM EXOTIC FLOWER</div><h2>'+n+'</h2><div class="choice"><button>3.5 g</button><button>7 g</button></div><img class="label" alt=""><a href="/labs/?q='+encodeURIComponent(n)+'">Find lab reports</a>')
- const choose=j=>{
-  const im=$('.label')
-  im.src=j?catalog[i].large:catalog[i].small
-  im.alt=n+' '+(j?'7 g':'3.5 g')+' side label'
-  document.querySelectorAll('.choice button').forEach((b,k)=>{b.setAttribute('aria-pressed',j===k);b.onclick=()=>choose(k)})
+ const n=strains[i],s=catalog[i]
+ openBox(n,'<div class="detail"><img class="jar" alt=""><div><div class="tag">'+type(i).toUpperCase()+' · PREMIUM EXOTIC FLOWER</div><h2></h2><dl class="facts"></dl><p class="sizes">Available in 3.5 g and 7 g jars.</p><a href="/labs/?q='+encodeURIComponent(n)+'">Find lab reports</a><small class="fine">Descriptions reflect how the strain is commonly characterized. Effects vary by person and by batch.</small></div></div>')
+ $('.jar').src=s.image
+ $('dialog h2').textContent=n
+ for(const [label,text] of [['Strain profile',s.profile],['Effects',s.effects],['Best for',s.best]]){
+  if(!text)continue
+  const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=text;$('.facts').append(dt,dd)
  }
- choose(1)
 }
 if($('#grid')){
  function filter(group){
@@ -37,7 +36,7 @@ if($('#grid')){
    let b=document.createElement('button');b.className='item';b.innerHTML='<img loading="lazy" width="540" style="height:auto;aspect-ratio:1" alt="" src="'+catalog[i].image+'"><b>'+n+'</b><small>'+type(i)+' · 3.5 g / 7 g</small>';b.onclick=()=>detail(i);$('#grid').append(b)
   })
  }
- fetch('/catalog.json?v=202612291158').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
+ fetch('/catalog.json?v=202612301101').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
  catalog=data.strains;strains=catalog.map(x=>x.name)
  $('.art img').src=data.hero
  filter('All')
@@ -56,7 +55,7 @@ function contact(trade=false,lab=false){
 if($('#search')){
  const input=$('#search'),results=$('#results')
  input.value=new URLSearchParams(location.search).get('q')||''
- fetch('/labs/reports.json?v=202612291158').then(r=>{if(!r.ok)throw Error();return r.json()}).then(list=>{
+ fetch('/labs/reports.json?v=202612301101').then(r=>{if(!r.ok)throw Error();return r.json()}).then(list=>{
   function render(){
    results.replaceChildren()
    const q=input.value.trim().toLowerCase()
