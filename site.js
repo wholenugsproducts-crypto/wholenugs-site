@@ -28,7 +28,7 @@ function detail(i){
   im.alt=n+' '+(j?'7 g':'3.5 g')+' jar'
   document.querySelectorAll('.choice button').forEach((b,k)=>{b.setAttribute('aria-pressed',j===k);b.onclick=()=>choose(k)})
  }
- choose(1)
+ choose(0)
 }
 if($('#grid')){
  function filter(group){
@@ -42,7 +42,7 @@ if($('#grid')){
    let b=document.createElement('button');b.className='item';b.innerHTML='<img loading="lazy" width="540" style="height:auto;aspect-ratio:1" alt="" src="'+catalog[i].image+'"><b>'+n+'</b><small>'+type(i)+' · 3.5 g / 7 g</small>';b.onclick=()=>detail(i);$('#grid').append(b)
   })
  }
- fetch('/catalog.json?v=202612301120').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
+ fetch('/catalog.json?v=202612301128').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
  catalog=data.strains;strains=catalog.map(x=>x.name)
  $('.art img').src=data.hero
  filter('All')
@@ -61,7 +61,7 @@ function contact(trade=false,lab=false){
 if($('#search')){
  const input=$('#search'),results=$('#results')
  input.value=new URLSearchParams(location.search).get('q')||''
- fetch('/labs/reports.json?v=202612301120').then(r=>{if(!r.ok)throw Error();return r.json()}).then(list=>{
+ fetch('/labs/reports.json?v=202612301128').then(r=>{if(!r.ok)throw Error();return r.json()}).then(list=>{
   function render(){
    results.replaceChildren()
    const q=input.value.trim().toLowerCase()
