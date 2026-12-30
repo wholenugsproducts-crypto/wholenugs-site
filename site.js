@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s),mail='wholenugsproducts@gmail.com'
+const $=s=>document.querySelector(s),mail='info@wholenugs.co'
 const home='<a href="/" aria-label="Whole Nugs home"><img src="/assets/logo.png" alt="Whole Nugs Products"></a>'
 $('header').innerHTML=home+'<nav id="nav"><a href="/#strains">Strains</a><a href="/labs/">Lab reports</a><a href="/#wholesale">Wholesale</a><button onclick="contact()">Contact</button></nav><button class="btn" onclick="contact(true)">Wholesale inquiry</button><button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu">☰</button>'
 $('footer').innerHTML=home+'<a href="mailto:'+mail+'">'+mail+'</a><button onclick="contact()">Contact us</button><b>21+ only</b><p>This product is not intended to diagnose, treat or prevent any disease &amp; has not been evaluated by the FDA. Do not use if pregnant or nursing. For a poison emergency call <a href="tel:18002221222">1-800-222-1222</a>. Not for sale for anyone under the age of 21. KEEP OUT OF REACH OF CHILDREN.</p>'
@@ -42,7 +42,7 @@ if($('#grid')){
    let b=document.createElement('button');b.className='item';b.innerHTML='<img loading="lazy" width="540" style="height:auto;aspect-ratio:1" alt="" src="'+catalog[i].image+'"><b>'+n+'</b><small>'+type(i)+' · 3.5 g / 7 g</small>';b.onclick=()=>detail(i);$('#grid').append(b)
   })
  }
- fetch('/catalog.json?v=202612301128').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
+ fetch('/catalog.json?v=202612301130').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
  catalog=data.strains;strains=catalog.map(x=>x.name)
  $('.art img').src=data.hero
  filter('All')
@@ -61,7 +61,7 @@ function contact(trade=false,lab=false){
 if($('#search')){
  const input=$('#search'),results=$('#results')
  input.value=new URLSearchParams(location.search).get('q')||''
- fetch('/labs/reports.json?v=202612301128').then(r=>{if(!r.ok)throw Error();return r.json()}).then(list=>{
+ fetch('/labs/reports.json?v=202612301130').then(r=>{if(!r.ok)throw Error();return r.json()}).then(list=>{
   function render(){
    results.replaceChildren()
    const q=input.value.trim().toLowerCase()
